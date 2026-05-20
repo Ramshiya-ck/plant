@@ -8,7 +8,8 @@ import BestO2 from "../components/BestO2";
 import Footer from "../components/Footer";
 import { bg, plant2, plant4 } from "../assets/images";
 
-const products = [
+/* Exact models from design — do not swap */
+const trendyPlants = [
   {
     image: plant2,
     title: "For Small Desk Ai Plant",
@@ -29,62 +30,60 @@ const products = [
 
 export default function Home() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="relative min-h-screen overflow-x-hidden bg-[#07130b]"
-    >
-      {/* Full-page cinematic background — bg.png */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <motion.img
+    <div className="relative min-h-screen overflow-x-hidden bg-[#07130b]">
+      {/* bg.png — full viewport cover */}
+      <motion.div
+        className="pointer-events-none fixed inset-0 z-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2 }}
+      >
+        <img
           src={bg}
           alt=""
-          initial={{ scale: 1.05, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.4, ease: "easeOut" }}
-          className="absolute left-1/2 top-[42%] h-[min(110vh,900px)] w-[min(140vw,1100px)] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain object-center opacity-90 sm:top-[40%]"
+          className="h-full w-full object-cover object-[center_42%]"
         />
-        <motion.div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(20,80,45,0.35)_0%,_transparent_55%)]"
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#07130b]/25 via-[#07130b]/15 to-[#07130b]/90"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#07130b]/20 via-[#07130b]/30 to-[#07130b]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(8,30,18,0.2)_0%,_transparent_70%)]"
           aria-hidden
         />
-        <motion.div
-          className="absolute inset-0 bg-[#07130b]/25"
-          aria-hidden
-        />
-      </div>
+      </motion.div>
 
       <div className="relative z-10">
         <Navbar />
         <Hero />
 
-        <section id="plants" className="relative pb-28 pt-4 sm:pt-8">
+        {/* Our Trendy plants — exact reference block */}
+        <section id="plants" className="relative pb-20 pt-2 sm:pb-28">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-14 text-center text-2xl font-bold text-white sm:mb-20 sm:text-3xl"
+            className="relative z-20 mb-10 text-center text-2xl font-bold text-white sm:mb-14 sm:text-3xl"
           >
             Our Trendy plants
           </motion.h2>
 
-          <div className="container mx-auto flex flex-col gap-12 px-6 sm:gap-16 lg:px-8">
-            {products.map((product, index) => (
+          <div className="container relative z-20 mx-auto flex flex-col gap-10 px-6 sm:gap-14 lg:px-8">
+            {trendyPlants.map((product, index) => (
               <ProductCard key={index} {...product} index={index} />
             ))}
           </div>
         </section>
 
-        <TopSelling />
-        <CustomerReviews />
-        <BestO2 />
-        <Footer />
+        {/* Lower sections — subtle dark veil so content stays readable over bg */}
+        <div className="relative bg-[#07130b]/75 backdrop-blur-[2px]">
+          <TopSelling />
+          <CustomerReviews />
+          <BestO2 />
+          <Footer />
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

@@ -14,14 +14,14 @@ export function FeaturedProductCard({ image, className = "" }) {
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, delay: 0.4 }}
       whileHover={{ scale: 1.02 }}
-      className={`relative flex w-full max-w-[220px] flex-col items-center rounded-[40px] border border-white/20 bg-white/10 px-5 pb-6 pt-16 shadow-2xl backdrop-blur-xl sm:max-w-[240px] lg:max-w-[260px] ${className}`}
+      className={`relative flex w-full max-w-[220px] flex-col items-center rounded-[36px] border border-white/20 bg-white/10 px-5 pb-6 pt-16 shadow-2xl backdrop-blur-xl sm:max-w-[240px] lg:max-w-[255px] ${className}`}
     >
       <motion.img
         src={image}
         alt="Calathea plant"
         animate={{ y: [0, -10, 0] }}
         transition={floatTransition}
-        className="absolute -top-20 left-1/2 h-44 w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-2xl sm:-top-24 sm:h-48"
+        className="absolute -top-[4.5rem] left-1/2 h-44 w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-2xl sm:-top-24 sm:h-[13.5rem]"
       />
       <p className="mt-2 text-center text-xs text-white/60">Trendy House Plant</p>
       <div className="mt-1 flex items-center gap-1">
@@ -84,8 +84,8 @@ export default function ProductCard({
           alt={title}
           animate={{ y: [0, -12, 0] }}
           transition={{ ...floatTransition, delay: index * 0.3 }}
-          className={`relative z-10 h-44 w-auto max-w-[200px] object-contain drop-shadow-2xl sm:h-52 lg:absolute lg:-bottom-6 ${
-            isLeft ? "lg:-left-4 lg:max-w-[240px]" : "lg:-right-4 lg:max-w-[240px]"
+          className={`relative z-10 h-44 w-auto max-w-[220px] object-contain drop-shadow-2xl sm:h-56 lg:absolute lg:-bottom-8 ${
+            isLeft ? "lg:-left-6 lg:max-w-[260px]" : "lg:-right-6 lg:max-w-[260px]"
           }`}
         />
       </div>
@@ -106,7 +106,7 @@ export default function ProductCard({
             type="button"
             whileHover={{ scale: 1.05, boxShadow: "0 0 24px rgba(74,222,128,0.2)" }}
             whileTap={{ scale: 0.98 }}
-            className="rounded-full border border-white/40 px-8 py-2.5 text-sm font-medium text-white transition-colors hover:border-emerald-400/50 hover:bg-white/5"
+            className="rounded-full border border-white/30 bg-[#0a1f14]/70 px-8 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-[#0d281a]/90"
           >
             Buy Now
           </motion.button>
