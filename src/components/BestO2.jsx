@@ -13,7 +13,7 @@ export default function BestO2() {
   const next = () => setActive((i) => (i === TOTAL_SLIDES - 1 ? 0 : i + 1));
 
   return (
-    <section id="best-o2" className="relative py-16 sm:py-24">
+    <section id="best-o2" className="relative bg-[#07130b] py-16 sm:py-24">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-600/10 blur-[120px]" />
 
       <div className="container relative z-10 mx-auto px-6 lg:px-8">

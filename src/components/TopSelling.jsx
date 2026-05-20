@@ -20,7 +20,7 @@ const topSellingProducts = [
 
 export default function TopSelling() {
   return (
-    <section id="top-selling" className="relative py-16 sm:py-24">
+    <section id="top-selling" className="relative bg-[#07130b] py-16 sm:py-24">
       <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[70%] -translate-x-1/2 rounded-full bg-emerald-600/10 blur-[100px]" />
 
       <div className="container relative z-10 mx-auto px-6 lg:px-8">

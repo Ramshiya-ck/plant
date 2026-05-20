@@ -26,35 +26,38 @@ export default function Navbar() {
       transition={{ duration: 0.5 }}
       className="fixed top-0 left-0 right-0 z-50 bg-transparent"
     >
-      <nav className="container mx-auto flex items-center justify-between px-6 py-5 lg:px-8">
-        <a href="#home" className="group flex shrink-0 items-center gap-2">
+      <nav className="container mx-auto grid grid-cols-[auto_1fr_auto] items-center gap-4 px-6 py-5 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+        {/* Logo — plant1.png */}
+        <a href="#home" className="group flex items-center gap-2.5 justify-self-start">
           <img
             src={plant1}
             alt="Planto"
-            className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10"
+            className="h-8 w-8 object-contain sm:h-9 sm:w-9"
           />
-          <span className="text-lg font-bold text-white sm:text-xl">
+          <span className="text-lg font-bold tracking-tight text-white sm:text-xl">
             Planto.
           </span>
         </a>
 
-        <ul className="hidden items-center gap-10 lg:flex">
+        {/* Center nav — desktop */}
+        <ul className="hidden items-center justify-center gap-8 lg:flex xl:gap-10">
           {navLinks.map((link) => (
             <li key={link.label}>
               <a
                 href={link.href}
-                className="group flex items-center gap-0.5 text-sm text-white/90 transition-colors hover:text-white"
+                className="flex items-center gap-0.5 text-sm text-white/90 transition-colors hover:text-white"
               >
                 {link.label}
                 {link.hasChevron && (
-                  <HiChevronDown className="text-xs opacity-80" />
+                  <HiChevronDown className="text-xs opacity-75" />
                 )}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-4 text-xl text-white">
+        {/* Right icons */}
+        <div className="flex items-center justify-end gap-4 text-xl text-white">
           <motion.button
             type="button"
             whileHover={{ scale: 1.1 }}

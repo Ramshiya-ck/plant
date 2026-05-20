@@ -19,7 +19,7 @@ const reviews = [
 
 export default function CustomerReviews() {
   return (
-    <section id="reviews" className="relative pb-24 pt-8 sm:pb-32 sm:pt-12">
+    <section id="reviews" className="relative bg-[#0a1610] pb-24 pt-8 sm:pb-32 sm:pt-12">
       <motion.div
         className="pointer-events-none absolute bottom-0 left-1/2 h-48 w-[60%] -translate-x-1/2 rounded-full bg-emerald-700/10 blur-[80px]"
         aria-hidden
